@@ -42,7 +42,9 @@ def solve_value(items, W):
         prev = dp
         dp = prev[:v] + [a if a <= b + w else b + w
                          for a, b in zip(prev[v:], prev)]
-    return max(x for x, d in enumerate(dp) if d <= W)
+    # The best value is usually near the total, so scan down from the top
+    # and stop at the first achievable value instead of scanning all of dp.
+    return next((x for x in range(total_v, -1, -1) if dp[x] <= W), 0)
 
 
 def _subsets(part, W):
